@@ -74,6 +74,7 @@ export interface WorkspaceSwitcherViewProps {
   greeting?: string;
   display_name: string;
   email: string;
+  sign_in_text?: string | null;
   is_official?: boolean;
   official_badge_src?: string;
   plan_badge?: React.ReactNode;
@@ -121,6 +122,7 @@ export function WorkspaceSwitcherView({
   greeting,
   display_name,
   email,
+  sign_in_text,
   is_official = false,
   official_badge_src = "/official_badge.webp",
   plan_badge,
@@ -208,6 +210,15 @@ export function WorkspaceSwitcherView({
                 >
                   {email}
                 </button>
+                {sign_in_text && (
+                  <span
+                    className="text-[11px] leading-tight truncate"
+                    style={{ color: "var(--text-muted)" }}
+                    title={sign_in_text}
+                  >
+                    {sign_in_text}
+                  </span>
+                )}
               </div>
             </div>
 

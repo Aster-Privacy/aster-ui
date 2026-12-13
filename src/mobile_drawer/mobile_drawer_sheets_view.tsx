@@ -154,6 +154,7 @@ export interface AccountMenuSheetViewProps {
   logo_alt?: string;
   name: string;
   email: string;
+  sign_in_text?: string | null;
   storage_label: string;
   storage_pct: number;
   storage_detail: string;
@@ -170,6 +171,7 @@ export function AccountMenuSheetView({
   logo_alt = "Aster",
   name,
   email,
+  sign_in_text,
   storage_label,
   storage_pct,
   storage_detail,
@@ -198,6 +200,11 @@ export function AccountMenuSheetView({
           <p className="truncate text-[12px] text-[var(--text-muted)]">
             {email}
           </p>
+          {sign_in_text && (
+            <p className="truncate text-[11px] text-[var(--text-muted)]">
+              {sign_in_text}
+            </p>
+          )}
         </div>
       </div>
       <div className="mb-3 px-1">
