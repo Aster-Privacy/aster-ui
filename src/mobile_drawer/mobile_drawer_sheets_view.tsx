@@ -154,6 +154,10 @@ export interface AccountMenuSheetViewProps {
   logo_alt?: string;
   name: string;
   email: string;
+  sign_in_text?: string | null;
+  on_copy_email?: () => void;
+  on_copy_sign_in?: () => void;
+  copy_label?: string;
   storage_label: string;
   storage_pct: number;
   storage_detail: string;
@@ -170,6 +174,10 @@ export function AccountMenuSheetView({
   logo_alt = "Aster",
   name,
   email,
+  sign_in_text,
+  on_copy_email,
+  on_copy_sign_in,
+  copy_label,
   storage_label,
   storage_pct,
   storage_detail,
@@ -195,9 +203,42 @@ export function AccountMenuSheetView({
           <p className="truncate text-[15px] font-semibold text-[var(--text-primary)]">
             {name}
           </p>
-          <p className="truncate text-[12px] text-[var(--text-muted)]">
-            {email}
-          </p>
+          {on_copy_email ? (
+            <button
+              aria-label={copy_label ? `${email}, ${copy_label}` : undefined}
+              className="block w-full truncate text-start text-[12px] text-[var(--text-muted)]"
+              title={email}
+              type="button"
+              onClick={on_copy_email}
+            >
+              {email}
+            </button>
+          ) : (
+            <p className="truncate text-[12px] text-[var(--text-muted)]">
+              {email}
+            </p>
+          )}
+          {sign_in_text &&
+            (on_copy_sign_in ? (
+              <button
+                aria-label={
+                  copy_label ? `${sign_in_text}, ${copy_label}` : undefined
+                }
+                className="block w-full truncate text-start text-[11px] text-[var(--text-muted)]"
+                title={sign_in_text}
+                type="button"
+                onClick={on_copy_sign_in}
+              >
+                {sign_in_text}
+              </button>
+            ) : (
+              <p
+                className="truncate text-[11px] text-[var(--text-muted)]"
+                title={sign_in_text}
+              >
+                {sign_in_text}
+              </p>
+            ))}
         </div>
       </div>
       <div className="mb-3 px-1">

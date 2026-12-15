@@ -74,6 +74,7 @@ export interface WorkspaceSwitcherViewProps {
   greeting?: string;
   display_name: string;
   email: string;
+  sign_in_text?: string | null;
   is_official?: boolean;
   official_badge_src?: string;
   plan_badge?: React.ReactNode;
@@ -86,6 +87,8 @@ export interface WorkspaceSwitcherViewProps {
   add_account_meta?: string | null;
   show_sign_out_all?: boolean;
   on_copy_email: () => void;
+  on_copy_sign_in?: () => void;
+  copy_label?: string;
   on_manage_account: () => void;
   on_switch_account: (account_id: string) => void;
   on_hub_account?: (account_id: string) => void;
@@ -121,6 +124,7 @@ export function WorkspaceSwitcherView({
   greeting,
   display_name,
   email,
+  sign_in_text,
   is_official = false,
   official_badge_src = "/official_badge.webp",
   plan_badge,
@@ -133,6 +137,8 @@ export function WorkspaceSwitcherView({
   add_account_meta,
   show_sign_out_all = false,
   on_copy_email,
+  on_copy_sign_in,
+  copy_label,
   on_manage_account,
   on_switch_account,
   on_hub_account,
@@ -201,13 +207,38 @@ export function WorkspaceSwitcherView({
                   {plan_badge}
                 </span>
                 <button
+                  aria-label={copy_label ? `${email}, ${copy_label}` : undefined}
                   className="text-[12px] leading-tight truncate text-start transition-colors hover:text-[var(--text-secondary)]"
                   style={{ color: "var(--text-muted)" }}
+                  title={email}
                   type="button"
                   onClick={on_copy_email}
                 >
                   {email}
                 </button>
+                {sign_in_text &&
+                  (on_copy_sign_in ? (
+                    <button
+                      aria-label={
+                        copy_label ? `${sign_in_text}, ${copy_label}` : undefined
+                      }
+                      className="text-[11px] leading-tight truncate text-start transition-colors hover:text-[var(--text-secondary)]"
+                      style={{ color: "var(--text-muted)" }}
+                      title={sign_in_text}
+                      type="button"
+                      onClick={on_copy_sign_in}
+                    >
+                      {sign_in_text}
+                    </button>
+                  ) : (
+                    <span
+                      className="text-[11px] leading-tight truncate"
+                      style={{ color: "var(--text-muted)" }}
+                      title={sign_in_text}
+                    >
+                      {sign_in_text}
+                    </span>
+                  ))}
               </div>
             </div>
 
