@@ -88,6 +88,7 @@ export interface WorkspaceSwitcherViewProps {
   show_sign_out_all?: boolean;
   on_copy_email: () => void;
   on_copy_sign_in?: () => void;
+  copy_label?: string;
   on_manage_account: () => void;
   on_switch_account: (account_id: string) => void;
   on_hub_account?: (account_id: string) => void;
@@ -137,6 +138,7 @@ export function WorkspaceSwitcherView({
   show_sign_out_all = false,
   on_copy_email,
   on_copy_sign_in,
+  copy_label,
   on_manage_account,
   on_switch_account,
   on_hub_account,
@@ -205,8 +207,10 @@ export function WorkspaceSwitcherView({
                   {plan_badge}
                 </span>
                 <button
+                  aria-label={copy_label ? `${email}, ${copy_label}` : undefined}
                   className="text-[12px] leading-tight truncate text-start transition-colors hover:text-[var(--text-secondary)]"
                   style={{ color: "var(--text-muted)" }}
+                  title={email}
                   type="button"
                   onClick={on_copy_email}
                 >
@@ -215,6 +219,9 @@ export function WorkspaceSwitcherView({
                 {sign_in_text &&
                   (on_copy_sign_in ? (
                     <button
+                      aria-label={
+                        copy_label ? `${sign_in_text}, ${copy_label}` : undefined
+                      }
                       className="text-[11px] leading-tight truncate text-start transition-colors hover:text-[var(--text-secondary)]"
                       style={{ color: "var(--text-muted)" }}
                       title={sign_in_text}
