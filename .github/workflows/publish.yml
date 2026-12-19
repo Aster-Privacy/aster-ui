@@ -94,6 +94,8 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 20
+          registry-url: https://npm.pkg.github.com
+          scope: '@aster-privacy'
 
       - id: gate
         env:
@@ -112,13 +114,6 @@ jobs:
 
       - if: steps.gate.outputs.publish == 'true'
         run: npm run build
-
-      - if: steps.gate.outputs.publish == 'true'
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
-        with:
-          node-version: 20
-          registry-url: https://npm.pkg.github.com
-          scope: '@aster-privacy'
 
       - if: steps.gate.outputs.publish == 'true'
         run: npm publish --access public
