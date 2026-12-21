@@ -227,7 +227,7 @@ export function KeyboardShortcutsModal({
                   <div key={section.title || idx}>
                     {section.title && (
                       <h3
-                        className="text-[11px] font-semibold uppercase tracking-wider mb-3 pb-2"
+                        className="text-[12px] font-semibold mb-3 pb-2"
                         style={{
                           color: "var(--text-muted)",
                           borderBottom: "1px solid var(--border-secondary)",

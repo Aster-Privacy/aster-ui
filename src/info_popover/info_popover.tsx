@@ -19,8 +19,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 
-import { InformationCircleIcon } from "@heroicons/react/24/outline";
-
+import { InfoIcon } from "./info_icon";
 import { Popover, PopoverContent, PopoverTrigger } from "../popover";
 import { use_ui_strings } from "../i18n/ui_strings";
 
@@ -49,7 +48,7 @@ export function InfoPopover({
           className="-m-1 inline-flex items-center justify-center flex-shrink-0 p-1 text-txt-muted hover:text-txt-secondary transition-colors rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
           type="button"
         >
-          <InformationCircleIcon className={icon_class ?? "w-4 h-4"} />
+          <InfoIcon className={icon_class ?? "w-4 h-4"} />
         </button>
       </PopoverTrigger>
       <PopoverContent
@@ -60,7 +59,7 @@ export function InfoPopover({
       >
         {title && (
           <p className="aster_info_popover_title">
-            <InformationCircleIcon aria-hidden="true" />
+            <InfoIcon />
             <span>{title}</span>
           </p>
         )}

@@ -24,7 +24,7 @@ import {
   Cog6ToothIcon,
   PaperAirplaneIcon,
   PowerIcon,
-} from "@heroicons/react/24/outline";
+} from "@heroicons/react/24/solid";
 
 import {
   RadixContextMenu,

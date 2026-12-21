@@ -23,13 +23,16 @@ import * as React from "react";
 import {
   ArrowPathIcon,
   ArrowRightStartOnRectangleIcon,
-  PlusIcon,
+  CreditCardIcon,
   PowerIcon,
-} from "@heroicons/react/24/outline";
+  QuestionMarkCircleIcon,
+  UserPlusIcon,
+} from "@heroicons/react/24/solid";
+import { ChevronRightIcon } from "@heroicons/react/20/solid";
 
+import { InfoIcon } from "../info_popover/info_icon";
 import { Popover, PopoverContent, PopoverTrigger } from "../popover";
 import { Skeleton } from "../skeleton";
-import { Tooltip } from "../tooltip";
 
 export interface WorkspaceAccountBadge {
   label: string;
@@ -62,6 +65,9 @@ export interface WorkspaceSwitcherLabels {
   add_account: string;
   sign_out: string;
   sign_out_all: string;
+  plan?: string;
+  help?: string;
+  invite?: string;
 }
 
 export interface WorkspaceSwitcherViewProps {
@@ -70,6 +76,7 @@ export interface WorkspaceSwitcherViewProps {
   is_open: boolean;
   on_open_change: (open: boolean) => void;
   labels: WorkspaceSwitcherLabels;
+  logo_src?: string;
   header_avatar: React.ReactNode;
   greeting?: string;
   display_name: string;
@@ -89,6 +96,12 @@ export interface WorkspaceSwitcherViewProps {
   on_copy_email: () => void;
   on_copy_sign_in?: () => void;
   copy_label?: string;
+  plan_name?: string | null;
+  help_href?: string;
+  on_manage_plan?: () => void;
+  on_storage?: () => void;
+  on_invite?: () => void;
+  version_text?: string | null;
   on_manage_account: () => void;
   on_switch_account: (account_id: string) => void;
   on_hub_account?: (account_id: string) => void;
@@ -120,6 +133,7 @@ export function WorkspaceSwitcherView({
   is_open,
   on_open_change,
   labels,
+  logo_src,
   header_avatar,
   greeting,
   display_name,
@@ -139,6 +153,12 @@ export function WorkspaceSwitcherView({
   on_copy_email,
   on_copy_sign_in,
   copy_label,
+  plan_name,
+  help_href,
+  on_manage_plan,
+  on_storage,
+  on_invite,
+  version_text,
   on_manage_account,
   on_switch_account,
   on_hub_account,
@@ -150,6 +170,52 @@ export function WorkspaceSwitcherView({
   const popover_ref = React.useRef<HTMLDivElement>(null);
   const pointer_close_ref = React.useRef(false);
   const row_count = accounts.length + hub_accounts.length;
+
+  const storage_meter = (
+    <>
+      <span className="mb-2 flex items-center justify-between gap-3">
+        <span
+          className="whitespace-nowrap text-[12px] font-medium"
+          style={{ color: "var(--text-secondary)" }}
+        >
+          {labels.storage_used}
+        </span>
+        {storage_used_text ? (
+          <span className="account_menu_storage_value">
+            <span className="truncate">{storage_used_text}</span>
+            {on_storage && (
+              <ChevronRightIcon className="account_menu_storage_chevron" />
+            )}
+          </span>
+        ) : (
+          <Skeleton className="h-3 w-[92px] rounded-full" />
+        )}
+      </span>
+      {storage_used_text ? (
+        <span
+          className="block h-1.5 w-full rounded-full overflow-hidden"
+          style={{
+            backgroundColor:
+              "color-mix(in srgb, var(--text-primary) 18%, transparent)",
+          }}
+        >
+          <span
+            className="block h-full rounded-full"
+            style={{
+              backgroundColor:
+                storage_percent >= 90
+                  ? "var(--color-danger)"
+                  : "var(--accent-color)",
+              minWidth: "10px",
+              width: `${storage_percent}%`,
+            }}
+          />
+        </span>
+      ) : (
+        <Skeleton className="h-1.5 w-full rounded-full" />
+      )}
+    </>
+  );
 
   return (
     <>
@@ -177,6 +243,11 @@ export function WorkspaceSwitcherView({
             pointer_close_ref.current = true;
           }}
         >
+          {logo_src && (
+            <div className="account_menu_logo">
+              <img alt="Aster" decoding="sync" draggable={false} loading="eager" src={logo_src} />
+            </div>
+          )}
           <div className="account_menu_card rounded-[18px] px-4 py-4">
             <div className="flex items-center gap-3.5">
               {header_avatar}
@@ -207,7 +278,9 @@ export function WorkspaceSwitcherView({
                   {plan_badge}
                 </span>
                 <button
-                  aria-label={copy_label ? `${email}, ${copy_label}` : undefined}
+                  aria-label={
+                    copy_label ? `${email}, ${copy_label}` : undefined
+                  }
                   className="text-[12px] leading-tight truncate text-start transition-colors hover:text-[var(--text-secondary)]"
                   style={{ color: "var(--text-muted)" }}
                   title={email}
@@ -220,7 +293,9 @@ export function WorkspaceSwitcherView({
                   (on_copy_sign_in ? (
                     <button
                       aria-label={
-                        copy_label ? `${sign_in_text}, ${copy_label}` : undefined
+                        copy_label
+                          ? `${sign_in_text}, ${copy_label}`
+                          : undefined
                       }
                       className="text-[11px] leading-tight truncate text-start transition-colors hover:text-[var(--text-secondary)]"
                       style={{ color: "var(--text-muted)" }}
@@ -250,49 +325,17 @@ export function WorkspaceSwitcherView({
               {labels.manage_account}
             </button>
 
-            <div className="mt-4">
-              <div className="flex items-baseline justify-between mb-2">
-                <span
-                  className="whitespace-nowrap text-[12px] font-medium"
-                  style={{ color: "var(--text-secondary)" }}
-                >
-                  {labels.storage_used}
-                </span>
-                {storage_used_text ? (
-                  <span
-                    className="truncate text-[12px] tabular-nums"
-                    style={{ color: "var(--text-muted)" }}
-                  >
-                    {storage_used_text}
-                  </span>
-                ) : (
-                  <Skeleton className="h-3 w-[92px] rounded-full" />
-                )}
-              </div>
-              {storage_used_text ? (
-                <div
-                  className="h-1.5 w-full rounded-full overflow-hidden"
-                  style={{
-                    backgroundColor:
-                      "color-mix(in srgb, var(--text-primary) 18%, transparent)",
-                  }}
-                >
-                  <div
-                    className="h-full rounded-full"
-                    style={{
-                      backgroundColor:
-                        storage_percent >= 90
-                          ? "var(--color-danger)"
-                          : "var(--accent-color)",
-                      minWidth: "10px",
-                      width: `${storage_percent}%`,
-                    }}
-                  />
-                </div>
-              ) : (
-                <Skeleton className="h-1.5 w-full rounded-full" />
-              )}
-            </div>
+            {on_storage ? (
+              <button
+                className="account_menu_storage"
+                type="button"
+                onClick={on_storage}
+              >
+                {storage_meter}
+              </button>
+            ) : (
+              <div className="mt-4">{storage_meter}</div>
+            )}
           </div>
 
           <div className="mt-2 flex flex-col gap-2">
@@ -324,7 +367,7 @@ export function WorkspaceSwitcherView({
                     }}
                   >
                     <span
-                      className={`inline-flex leading-none flex-shrink-0 ${acc.has_plan_ring ? "plan_ring" : ""}`}
+                      className={`inline-flex leading-none flex-shrink-0 ${acc.has_plan_ring ? "plan_ring" : "m-[5px]"}`}
                     >
                       {acc.avatar}
                     </span>
@@ -390,13 +433,69 @@ export function WorkspaceSwitcherView({
               </button>
             )}
 
+            {((labels.plan && on_manage_plan) ||
+              (labels.invite && on_invite) ||
+              (labels.help && help_href)) && (
+              <div className="account_menu_group">
+                {labels.plan && on_manage_plan && (
+                  <button
+                    className="account_menu_tile"
+                    type="button"
+                    onClick={on_manage_plan}
+                  >
+                    <span className="account_menu_tile_icon">
+                      <CreditCardIcon className="w-[18px] h-[18px]" />
+                    </span>
+                    <span className="account_menu_tile_label">
+                      {labels.plan}
+                    </span>
+                    {plan_name && (
+                      <span className="account_menu_tile_meta">
+                        {plan_name}
+                      </span>
+                    )}
+                  </button>
+                )}
+                {labels.invite && on_invite && (
+                  <button
+                    className="account_menu_tile"
+                    type="button"
+                    onClick={on_invite}
+                  >
+                    <span className="account_menu_tile_icon">
+                      <UserPlusIcon className="w-[18px] h-[18px]" />
+                    </span>
+                    <span className="account_menu_tile_label">
+                      {labels.invite}
+                    </span>
+                  </button>
+                )}
+                {labels.help && help_href && (
+                  <a
+                    className="account_menu_tile"
+                    href={help_href}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    onClick={() => on_open_change(false)}
+                  >
+                    <span className="account_menu_tile_icon">
+                      <QuestionMarkCircleIcon className="w-[18px] h-[18px]" />
+                    </span>
+                    <span className="account_menu_tile_label">
+                      {labels.help}
+                    </span>
+                  </a>
+                )}
+              </div>
+            )}
+
             <button
               className={`account_menu_tile ${add_account_dimmed ? "opacity-60" : ""}`}
               type="button"
               onClick={on_add_account}
             >
               <span className="account_menu_tile_icon">
-                <PlusIcon className="w-[18px] h-[18px]" />
+                <UserPlusIcon className="w-[18px] h-[18px]" />
               </span>
               <span className="account_menu_tile_label">
                 {labels.add_account}
@@ -408,14 +507,14 @@ export function WorkspaceSwitcherView({
               )}
             </button>
 
-            <div className="flex items-center gap-2">
+            <div className="account_menu_group">
               <button
-                className="account_menu_tile account_menu_tile_danger flex-1"
+                className="account_menu_tile account_menu_tile_danger"
                 type="button"
                 onClick={on_sign_out}
               >
                 <span className="account_menu_tile_icon">
-                  <ArrowRightStartOnRectangleIcon className="w-[18px] h-[18px]" />
+                  <ArrowRightStartOnRectangleIcon className="w-[18px] h-[18px] stroke-current stroke-[0.85]" />
                 </span>
                 <span className="account_menu_tile_label">
                   {labels.sign_out}
@@ -423,21 +522,28 @@ export function WorkspaceSwitcherView({
               </button>
 
               {show_sign_out_all && (
-                <Tooltip position="top" tip={labels.sign_out_all}>
-                  <button
-                    aria-label={labels.sign_out_all}
-                    className="account_menu_tile account_menu_tile_danger w-[54px] justify-center px-0"
-                    type="button"
-                    onClick={on_sign_out_all}
-                  >
-                    <span className="account_menu_tile_icon">
-                      <PowerIcon className="w-[18px] h-[18px]" />
-                    </span>
-                  </button>
-                </Tooltip>
+                <button
+                  className="account_menu_tile account_menu_tile_danger"
+                  type="button"
+                  onClick={on_sign_out_all}
+                >
+                  <span className="account_menu_tile_icon">
+                    <PowerIcon className="w-[18px] h-[18px]" />
+                  </span>
+                  <span className="account_menu_tile_label">
+                    {labels.sign_out_all}
+                  </span>
+                </button>
               )}
             </div>
           </div>
+
+          {version_text && (
+            <p className="account_menu_version">
+              <InfoIcon />
+              <span dir="ltr">{version_text}</span>
+            </p>
+          )}
         </PopoverContent>
       </Popover>
     </>

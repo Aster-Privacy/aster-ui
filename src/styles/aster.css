@@ -214,8 +214,8 @@
 .aster_input {
   display: flex;
   border-radius: var(--aster-radius-control, 16px);
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  background: #ffffff;
+  border: 1px solid transparent;
+  background: var(--aster-field-bg, #f1f1f2);
   color: #1a1a1a;
   font-size: 14px;
   font-weight: 400;
@@ -234,7 +234,7 @@
 }
 
 .aster_input:hover:not(:disabled):not(:focus) {
-  border-color: rgba(0, 0, 0, 0.18);
+  background: var(--aster-field-hover, #e8e8ea);
 }
 
 .aster_input:is(input, textarea, [contenteditable]):focus,
@@ -2666,8 +2666,7 @@
 }
 
 .dark .aster_input {
-  background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(255, 255, 255, 0.1);
+  background: var(--aster-field-bg, #232324);
   color: #f5f5f5;
 }
 
@@ -2676,7 +2675,7 @@
 }
 
 .dark .aster_input:hover:not(:disabled):not(:focus) {
-  border-color: rgba(255, 255, 255, 0.18);
+  background: var(--aster-field-hover, #2c2c2e);
 }
 
 .dark .aster_input:is(input, textarea, [contenteditable]):focus,
@@ -2762,27 +2761,26 @@
 }
 
 .aster_btn_spinner {
-  position: absolute;
-  inset: 0;
+  position: static;
   display: inline-flex;
+  flex: none;
+  order: -1;
   align-items: center;
-  justify-content: center;
+  vertical-align: middle;
   pointer-events: none;
+}
+
+:is(.aster_btn_loading_host, button, a, label):has(> .aster_btn_spinner) {
+  column-gap: 0.5rem;
   -webkit-text-fill-color: currentColor;
 }
 
-.aster_btn_loading_host:has(> .aster_btn_spinner),
-button:has(> .aster_btn_spinner),
-a:has(> .aster_btn_spinner),
-label:has(> .aster_btn_spinner) {
-  -webkit-text-fill-color: transparent;
+:is(.aster_btn_loading_host, button, a, label):has(> .aster_btn_spinner) > :not(.aster_btn_spinner) {
+  opacity: 1;
 }
 
-.aster_btn_loading_host:has(> .aster_btn_spinner) > :not(.aster_btn_spinner),
-button:has(> .aster_btn_spinner) > :not(.aster_btn_spinner),
-a:has(> .aster_btn_spinner) > :not(.aster_btn_spinner),
-label:has(> .aster_btn_spinner) > :not(.aster_btn_spinner) {
-  opacity: 0;
+.aster_btn:disabled:has(> .aster_btn_spinner) {
+  opacity: 1;
 }
 
 .aster_island .aster_input {

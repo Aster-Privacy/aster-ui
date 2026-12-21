@@ -27,11 +27,12 @@ import {
   type RefObject,
   type TouchEvent as ReactTouchEvent,
 } from "react";
-import { ChevronDownIcon } from "@heroicons/react/24/outline";
+import { ChevronDownIcon } from "@heroicons/react/20/solid";
 
 export interface MobileDrawerHeaderViewProps {
   logo_src: string;
   logo_alt?: string;
+  avatar?: ReactNode;
   title: string;
   subtitle: string;
   on_click: () => void;
@@ -40,6 +41,7 @@ export interface MobileDrawerHeaderViewProps {
 export function MobileDrawerHeaderView({
   logo_src,
   logo_alt = "Aster",
+  avatar,
   title,
   subtitle,
   on_click,
@@ -51,14 +53,16 @@ export function MobileDrawerHeaderView({
         type="button"
         onClick={on_click}
       >
-        <div className="relative h-11 w-11 shrink-0">
-          <img
-            alt={logo_alt}
-            className="h-full w-full select-none rounded-xl"
-            draggable={false}
-            src={logo_src}
-          />
-        </div>
+        {avatar ?? (
+          <div className="relative h-11 w-11 shrink-0">
+            <img
+              alt={logo_alt}
+              className="h-full w-full select-none rounded-xl"
+              draggable={false}
+              src={logo_src}
+            />
+          </div>
+        )}
         <div className="min-w-0 flex-1">
           <span className="block truncate text-start text-[17px] font-semibold text-[var(--text-primary)]">
             {title}

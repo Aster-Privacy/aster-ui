@@ -20,7 +20,7 @@
 //
 
 import * as React from "react";
-import { UserGroupIcon } from "@heroicons/react/24/outline";
+import { UserGroupIcon } from "@heroicons/react/24/solid";
 
 import { Tooltip } from "../tooltip";
 
@@ -39,26 +39,18 @@ export function PanelToggleIcon({
       viewBox="0 0 24 24"
       xmlns="http://www.w3.org/2000/svg"
     >
-      <rect
-        height="16"
-        rx="3.5"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        width="18"
-        x="3"
-        y="4"
-      />
-      <path d="M9.5 4.8V19.2" stroke="currentColor" strokeWidth="1.6" />
       <path
-        d={
+        d="M6 3.5A4 4 0 0 0 2 7.5v9a4 4 0 0 0 4 4h2v-17Z"
+        fill="currentColor"
+      />
+      <path
+        d={`M10 3.5h8a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4h-8Z ${
           direction === "collapse"
-            ? "M17 9.5 14 12l3 2.5"
-            : "M14 9.5l3 2.5-3 2.5"
-        }
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.6"
+            ? "M17 8 13 12 17 16 18.4 14.6 15.8 12 18.4 9.4Z"
+            : "M15 8 19 12 15 16 13.6 14.6 16.2 12 13.6 9.4Z"
+        }`}
+        fill="currentColor"
+        fillRule="evenodd"
       />
     </svg>
   );

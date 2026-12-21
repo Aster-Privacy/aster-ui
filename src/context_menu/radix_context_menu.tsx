@@ -22,7 +22,10 @@
 
 import * as React from "react";
 import * as ContextMenuPrimitive from "@radix-ui/react-context-menu";
-import { CheckIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
+import {
+  CheckIcon,
+  ChevronRightIcon,
+} from "@heroicons/react/16/solid";
 
 import { cn } from "../lib/cn";
 

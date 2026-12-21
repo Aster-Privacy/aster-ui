@@ -575,11 +575,9 @@
     align-items: center;
     gap: 6px;
     margin: 0;
-    font-size: 11.5px;
-    line-height: 16px;
+    font-size: 13px;
+    line-height: 18px;
     font-weight: 600;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
     color: var(--text-tertiary, #4b5563);
   }
 

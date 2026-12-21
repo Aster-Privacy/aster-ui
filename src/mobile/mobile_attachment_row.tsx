@@ -25,7 +25,7 @@ import {
   FilmIcon,
   MusicalNoteIcon,
   ArrowDownTrayIcon,
-} from "@heroicons/react/24/outline";
+} from "@heroicons/react/24/solid";
 
 import { use_ui_strings } from "../i18n/ui_strings";
 

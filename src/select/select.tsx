@@ -24,7 +24,7 @@ import {
   ChevronDownIcon,
   ChevronUpIcon,
   CheckIcon,
-} from "@heroicons/react/24/outline";
+} from "@heroicons/react/16/solid";
 
 import { cn } from "../lib/cn";
 
@@ -41,7 +41,7 @@ const SelectLabel = React.forwardRef<
   <SelectPrimitive.Label
     ref={ref}
     className={cn(
-      "px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]",
+      "px-2.5 py-1.5 text-[12px] font-semibold text-[var(--text-muted)]",
       className,
     )}
     {...props}

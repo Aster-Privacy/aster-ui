@@ -20,12 +20,12 @@
 //
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { CheckIcon } from "@heroicons/react/20/solid";
 import {
   BackspaceIcon,
-  CheckIcon,
   EyeIcon,
   EyeSlashIcon,
-} from "@heroicons/react/24/outline";
+} from "@heroicons/react/24/solid";
 
 import { cn } from "../lib/cn";
 import { Button } from "../button";

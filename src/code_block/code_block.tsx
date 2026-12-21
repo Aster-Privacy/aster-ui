@@ -21,7 +21,8 @@
 
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
-import { CheckIcon, ClipboardDocumentIcon } from "@heroicons/react/24/outline";
+import { ClipboardDocumentIcon } from "@heroicons/react/24/solid";
+import { CheckIcon } from "@heroicons/react/20/solid";
 
 const COPIED_RESET_MS = 1600;
 
@@ -40,7 +41,8 @@ const code_block_variants = cva("aster_code_block", {
 type CodeBlockVariantProps = VariantProps<typeof code_block_variants>;
 
 interface CodeBlockProps
-  extends Omit<React.HTMLAttributes<HTMLDivElement>, "children" | "onCopy">,
+  extends
+    Omit<React.HTMLAttributes<HTMLDivElement>, "children" | "onCopy">,
     CodeBlockVariantProps {
   code: string;
   label?: React.ReactNode;
@@ -86,8 +88,13 @@ const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
     ref,
   ) => {
     const [copied, set_copied] = React.useState(false);
-    const reset_timer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
-    const lines = React.useMemo(() => code.replace(/\n$/, "").split("\n"), [code]);
+    const reset_timer = React.useRef<ReturnType<typeof setTimeout> | null>(
+      null,
+    );
+    const lines = React.useMemo(
+      () => code.replace(/\n$/, "").split("\n"),
+      [code],
+    );
     const has_header = Boolean(label || header_actions);
 
     React.useEffect(
@@ -98,34 +105,52 @@ const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
     );
 
     const handle_copy = React.useCallback(async () => {
-      const result = on_copy ? await on_copy(code) : await write_clipboard(code);
+      const result = on_copy
+        ? await on_copy(code)
+        : await write_clipboard(code);
 
       if (result === false) return;
       set_copied(true);
       if (reset_timer.current) clearTimeout(reset_timer.current);
-      reset_timer.current = setTimeout(() => set_copied(false), COPIED_RESET_MS);
+      reset_timer.current = setTimeout(
+        () => set_copied(false),
+        COPIED_RESET_MS,
+      );
     }, [code, on_copy]);
 
     const copy_text = copied && copied_label ? copied_label : copy_label;
     const copy_button = copy_label ? (
       <button
         aria-label={has_header ? undefined : copy_text}
-        className={has_header ? "aster_code_block_copy" : "aster_code_block_copy aster_code_block_copy_icon"}
+        className={
+          has_header
+            ? "aster_code_block_copy"
+            : "aster_code_block_copy aster_code_block_copy_icon"
+        }
         data-copied={copied ? "true" : undefined}
         title={has_header ? undefined : copy_text}
         type="button"
         onClick={handle_copy}
       >
-        {copied ? <CheckIcon aria-hidden="true" /> : <ClipboardDocumentIcon aria-hidden="true" />}
+        {copied ? (
+          <CheckIcon aria-hidden="true" />
+        ) : (
+          <ClipboardDocumentIcon aria-hidden="true" />
+        )}
         {has_header && <span>{copy_text}</span>}
       </button>
     ) : null;
 
-    const classes = [code_block_variants({ size }), className].filter(Boolean).join(" ");
+    const classes = [code_block_variants({ size }), className]
+      .filter(Boolean)
+      .join(" ");
     const pre_style =
       max_height === undefined
         ? undefined
-        : { maxHeight: typeof max_height === "number" ? `${max_height}px` : max_height };
+        : {
+            maxHeight:
+              typeof max_height === "number" ? `${max_height}px` : max_height,
+          };
 
     return (
       <div
@@ -157,11 +182,16 @@ const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
               {lines.map((line, index) => (
                 <span className="aster_code_block_line" key={index}>
                   {prompt && (
-                    <span aria-hidden="true" className="aster_code_block_prompt">
+                    <span
+                      aria-hidden="true"
+                      className="aster_code_block_prompt"
+                    >
                       {prompt}
                     </span>
                   )}
-                  <span className="aster_code_block_text">{line.length ? line : "​"}</span>
+                  <span className="aster_code_block_text">
+                    {line.length ? line : "​"}
+                  </span>
                 </span>
               ))}
             </code>
