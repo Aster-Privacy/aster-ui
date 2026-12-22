@@ -20,21 +20,20 @@
 //
 import type { ReactNode } from "react";
 
+import { ChevronLeftIcon, PlusIcon } from "@heroicons/react/16/solid";
 import {
   BellSlashIcon,
-  ChevronLeftIcon,
-  FolderIcon,
   LockClosedIcon,
   LockOpenIcon,
-  PlusIcon,
 } from "@heroicons/react/24/outline";
+import { FolderIcon } from "@heroicons/react/24/solid";
 
 import { MobileSidebarNavButton } from "../mobile/mobile_sidebar_nav_button";
 import { NavSectionSkeleton } from "../nav_section_skeleton";
 import { tag_icon_map } from "../email_tag";
 
 const SECTION_LABEL_CLASS =
-  "text-[10px] font-semibold uppercase tracking-[0.05em] text-[var(--text-muted)] opacity-70";
+  "text-[12px] font-semibold text-[var(--text-muted)] opacity-70";
 
 export interface MobileDrawerSectionHeaderProps {
   label: string;

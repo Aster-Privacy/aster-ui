@@ -20,11 +20,12 @@
 //
 import type { ReactNode, Ref } from "react";
 
+import { ChevronRightIcon } from "@heroicons/react/20/solid";
 import {
   ArrowRightStartOnRectangleIcon,
   Cog6ToothIcon,
   FolderIcon,
-} from "@heroicons/react/24/outline";
+} from "@heroicons/react/24/solid";
 
 import { Button } from "../button";
 import { Input } from "../input";
@@ -150,8 +151,13 @@ function storage_tone(storage_pct: number, fallback: string): string {
 }
 
 export interface AccountMenuSheetViewProps {
+  brand_src?: string;
+  version_text?: string | null;
+  on_storage?: () => void;
   logo_src: string;
   logo_alt?: string;
+  avatar?: ReactNode;
+  plan_badge?: ReactNode;
   name: string;
   email: string;
   sign_in_text?: string | null;
@@ -161,7 +167,7 @@ export interface AccountMenuSheetViewProps {
   storage_label: string;
   storage_pct: number;
   storage_detail: string;
-  upgrade_label: string;
+  upgrade_label?: string | null;
   on_upgrade: () => void;
   settings_label: string;
   on_settings: () => void;
@@ -170,8 +176,13 @@ export interface AccountMenuSheetViewProps {
 }
 
 export function AccountMenuSheetView({
+  brand_src,
+  version_text,
+  on_storage,
   logo_src,
   logo_alt = "Aster",
+  avatar,
+  plan_badge,
   name,
   email,
   sign_in_text,
@@ -188,25 +199,59 @@ export function AccountMenuSheetView({
   sign_out_label,
   on_sign_out,
 }: AccountMenuSheetViewProps) {
+  const storage_meter = (
+    <>
+      <span className="mb-2.5 flex items-center justify-between gap-3 text-[13px]">
+        <span className="font-medium text-[var(--text-secondary)]">
+          {storage_label}
+        </span>
+        <span className="account_menu_storage_value text-[13px]">
+          <span className="truncate">{storage_detail}</span>
+          {on_storage && (
+            <ChevronRightIcon className="account_menu_storage_chevron" />
+          )}
+        </span>
+      </span>
+      <span className="account_sheet_storage_track">
+        <span
+          style={{
+            width: `${Math.min(storage_pct, 100)}%`,
+            backgroundColor: storage_tone(storage_pct, "var(--accent-color)"),
+          }}
+        />
+      </span>
+    </>
+  );
+
   return (
     <div className="px-4 pb-4">
-      <div className="flex items-center gap-3 pb-4">
-        <div className="relative h-9 w-9 shrink-0">
-          <img
-            alt={logo_alt}
-            className="h-full w-full select-none rounded-lg"
-            draggable={false}
-            src={logo_src}
-          />
+      {brand_src && (
+        <div className="account_menu_logo account_sheet_logo">
+          <img alt="Aster" draggable={false} src={brand_src} />
         </div>
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-[15px] font-semibold text-[var(--text-primary)]">
-            {name}
-          </p>
+      )}
+      <div className="account_sheet_identity">
+        <span className="account_sheet_avatar">
+          {avatar ?? (
+            <img
+              alt={logo_alt}
+              className="h-16 w-16 select-none rounded-2xl"
+              draggable={false}
+              src={logo_src}
+            />
+          )}
+        </span>
+        <div className="w-full min-w-0">
+          <div className="flex items-center justify-center gap-2">
+            <p className="truncate text-[18px] font-semibold leading-6 text-[var(--text-primary)]">
+              {name}
+            </p>
+            {plan_badge}
+          </div>
           {on_copy_email ? (
             <button
               aria-label={copy_label ? `${email}, ${copy_label}` : undefined}
-              className="block w-full truncate text-start text-[12px] text-[var(--text-muted)]"
+              className="block w-full truncate text-center text-[13px] text-[var(--text-muted)]"
               title={email}
               type="button"
               onClick={on_copy_email}
@@ -214,7 +259,7 @@ export function AccountMenuSheetView({
               {email}
             </button>
           ) : (
-            <p className="truncate text-[12px] text-[var(--text-muted)]">
+            <p className="truncate text-[13px] text-[var(--text-muted)]">
               {email}
             </p>
           )}
@@ -224,7 +269,7 @@ export function AccountMenuSheetView({
                 aria-label={
                   copy_label ? `${sign_in_text}, ${copy_label}` : undefined
                 }
-                className="block w-full truncate text-start text-[11px] text-[var(--text-muted)]"
+                className="block w-full truncate text-center text-[12px] text-[var(--text-muted)]"
                 title={sign_in_text}
                 type="button"
                 onClick={on_copy_sign_in}
@@ -233,7 +278,7 @@ export function AccountMenuSheetView({
               </button>
             ) : (
               <p
-                className="truncate text-[11px] text-[var(--text-muted)]"
+                className="truncate text-[12px] text-[var(--text-muted)]"
                 title={sign_in_text}
               >
                 {sign_in_text}
@@ -241,46 +286,29 @@ export function AccountMenuSheetView({
             ))}
         </div>
       </div>
-      <div className="mb-3 px-1">
-        <div className="mb-1 flex items-center justify-between">
-          <span className="text-[11px] font-medium tracking-wide text-[var(--text-muted)]">
-            {storage_label}
-          </span>
-          <span
-            className="text-[11px] font-medium tabular-nums"
-            style={{
-              color: storage_tone(
-                storage_pct,
-                "var(--text-tertiary, var(--text-muted))",
-              ),
-            }}
-          >
-            {storage_pct}%
-          </span>
-        </div>
-        <div className="h-1.5 w-full overflow-hidden rounded-full bg-black/[0.05] dark:bg-white/[0.06]">
-          <div
-            className="h-full rounded-full transition-all duration-300"
-            style={{
-              width: `${Math.min(storage_pct, 100)}%`,
-              backgroundColor: storage_tone(storage_pct, "var(--color-info)"),
-            }}
-          />
-        </div>
-        <p className="mt-1 text-[10px] text-[var(--text-muted)]">
-          {storage_detail}
-        </p>
-      </div>
+      {on_storage ? (
+        <button
+          className="account_sheet_storage"
+          type="button"
+          onClick={on_storage}
+        >
+          {storage_meter}
+        </button>
+      ) : (
+        <div className="account_sheet_storage">{storage_meter}</div>
+      )}
 
       <div className="space-y-1">
-        <Button
-          className="flex w-full items-center justify-center gap-2 rounded-[var(--aster-radius-field)] px-3 py-2.5 text-[14px] font-medium"
-          type="button"
-          variant="depth"
-          onClick={on_upgrade}
-        >
-          {upgrade_label}
-        </Button>
+        {upgrade_label && (
+          <Button
+            className="flex w-full items-center justify-center gap-2 rounded-[var(--aster-radius-field)] px-3 py-2.5 text-[14px] font-medium"
+            type="button"
+            variant="depth"
+            onClick={on_upgrade}
+          >
+            {upgrade_label}
+          </Button>
+        )}
         <button
           className="flex w-full items-center gap-3 rounded-[16px] px-3 py-3 text-start active:bg-[var(--bg-tertiary)]"
           type="button"
@@ -302,6 +330,11 @@ export function AccountMenuSheetView({
           </span>
         </button>
       </div>
+      {version_text && (
+        <p className="account_sheet_version" dir="ltr">
+          {version_text}
+        </p>
+      )}
     </div>
   );
 }

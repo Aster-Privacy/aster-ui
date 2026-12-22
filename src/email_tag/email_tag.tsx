@@ -89,7 +89,7 @@ import {
   LightBulbIcon,
   WrenchScrewdriverIcon,
   NoSymbolIcon,
-} from "@heroicons/react/16/solid";
+} from "@heroicons/react/24/solid";
 
 import { cn } from "../lib/cn";
 
@@ -442,7 +442,8 @@ const email_tag_variants = cva(
 );
 
 export interface EmailTagProps
-  extends React.HTMLAttributes<HTMLSpanElement>,
+  extends
+    React.HTMLAttributes<HTMLSpanElement>,
     VariantProps<typeof email_tag_variants> {
   icon?: TagIconName | React.ReactNode;
   label: string;

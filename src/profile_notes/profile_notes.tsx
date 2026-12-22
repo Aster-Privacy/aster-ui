@@ -20,16 +20,12 @@
 //
 import type { ReactNode, RefObject } from "react";
 
-import { DocumentTextIcon } from "@heroicons/react/24/outline";
+import { DocumentTextIcon } from "@heroicons/react/24/solid";
 
 import { Skeleton } from "../skeleton";
 
 export type ProfileNoteSaveStatus =
-  | "idle"
-  | "saving"
-  | "saved"
-  | "error"
-  | "too_long";
+  "idle" | "saving" | "saved" | "error" | "too_long";
 
 export interface ProfileNotesStrings {
   notes: string;
@@ -79,7 +75,7 @@ export function ProfileNotesBoxView({
       <div className="flex items-center justify-between px-3 py-2">
         <div className="flex items-center gap-2">
           <DocumentTextIcon className="w-4 h-4 text-txt-muted" />
-          <span className="text-[11px] font-medium uppercase tracking-wider text-txt-muted">
+          <span className="text-[12px] font-medium text-txt-muted">
             {strings.notes}
           </span>
         </div>
@@ -134,7 +130,7 @@ export function ProfileNotesInlineView({
       onKeyDown={(e) => e.stopPropagation()}
     >
       <div className="flex items-center justify-between mb-1">
-        <span className="text-[10px] font-medium uppercase tracking-wider text-txt-muted">
+        <span className="text-[12px] font-medium text-txt-muted">
           {strings.notes}
         </span>
         {show_indicator ? status_indicator : null}

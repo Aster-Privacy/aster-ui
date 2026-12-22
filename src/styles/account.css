@@ -66,45 +66,16 @@
   background-color: var(--aster-selected);
 }
 
-.app_rail_column {
-  transition:
-    width 0.22s cubic-bezier(0.32, 0.72, 0, 1),
-    opacity 0.16s ease;
-}
-
 .app_rail_popout {
   color: var(--icon-muted);
   background-color: var(--bg-primary);
   border: 0;
   box-shadow: var(--aster-floating-shadow);
-  animation: app_rail_popout_in 0.22s cubic-bezier(0.32, 0.72, 0, 1);
-  transition:
-    color 0.15s ease,
-    background-color 0.15s ease;
 }
 
 .app_rail_popout:hover {
   color: var(--text-primary);
   background-color: var(--bg-hover);
-}
-
-@keyframes app_rail_popout_in {
-  from {
-    opacity: 0;
-    transform: translateX(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .app_rail_column,
-  .app_rail_popout {
-    transition: none;
-    animation: none;
-  }
 }
 
 .plan_ring {
@@ -158,6 +129,133 @@ aside[data-collapsed="true"] .sidebar-rail-btn:hover {
   border: none;
 }
 
+.account_menu_logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px 16px;
+}
+
+.account_menu_logo img {
+  display: block;
+  width: auto;
+  height: 22px;
+}
+
+.account_sheet_identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 0 20px;
+  text-align: center;
+}
+
+.account_sheet_avatar {
+  display: inline-flex;
+  margin-bottom: 14px;
+  line-height: 0;
+}
+
+.account_menu_group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.account_menu_group .account_menu_tile:not(:first-child) {
+  border-start-start-radius: 4px;
+  border-start-end-radius: 4px;
+}
+
+.account_menu_group .account_menu_tile:not(:last-child) {
+  border-end-start-radius: 4px;
+  border-end-end-radius: 4px;
+}
+
+.account_menu_version,
+.account_sheet_version {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-muted);
+}
+.account_menu_version {
+  padding: 14px 8px 6px;
+}
+.account_sheet_version {
+  padding-top: 16px;
+}
+.account_menu_version > svg,
+.account_sheet_version > svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.account_menu_storage {
+  display: block;
+  width: calc(100% + 16px);
+  margin: 10px -8px -8px;
+  padding: 8px;
+  border-radius: 12px;
+  text-align: start;
+  transition: background-color 120ms ease;
+}
+.account_menu_storage:hover {
+  background-color: color-mix(in srgb, var(--text-primary) 6%, transparent);
+}
+.account_menu_storage_value {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.account_menu_storage_chevron {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  margin-inline-end: -3px;
+}
+[dir="rtl"] .account_menu_storage_chevron {
+  transform: scaleX(-1);
+}
+.account_menu_storage:hover .account_menu_storage_value {
+  color: var(--text-primary);
+}
+.account_sheet_logo {
+  justify-content: center;
+}
+.account_sheet_storage {
+  display: block;
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background-color: color-mix(in srgb, var(--text-primary) 5%, transparent);
+  text-align: start;
+}
+.account_sheet_storage_track {
+  display: block;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--text-primary) 14%, transparent);
+}
+.account_sheet_storage_track > span {
+  display: block;
+  height: 100%;
+  min-width: 8px;
+  border-radius: inherit;
+}
+
 .account_menu_card {
   --plan-ring-gap-color: color-mix(
     in srgb,
@@ -206,6 +304,11 @@ aside[data-collapsed="true"] .sidebar-rail-btn:hover {
   transition: background-color 120ms ease;
 }
 
+.account_menu_row > span:first-child {
+  width: 42px;
+  justify-content: center;
+}
+
 .account_menu_row:hover {
   --plan-ring-gap-color: color-mix(
     in srgb,
@@ -225,7 +328,7 @@ aside[data-collapsed="true"] .sidebar-rail-btn:hover {
   flex-direction: row;
   align-items: center;
   gap: 12px;
-  min-height: 54px;
+  min-height: 48px;
   padding: 0 14px;
   border-radius: 16px;
   text-align: start;

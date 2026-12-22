@@ -21,14 +21,16 @@
 import * as React from "react";
 import {
   AtSymbolIcon,
-  BellSlashIcon,
   BoltIcon,
+  BellSlashIcon,
+  LockClosedIcon,
+} from "@heroicons/react/24/outline";
+import { FolderIcon } from "@heroicons/react/24/solid";
+import {
   ChevronDownIcon,
   ChevronRightIcon,
-  FolderIcon,
-  LockClosedIcon,
   PlusIcon,
-} from "@heroicons/react/24/outline";
+} from "@heroicons/react/16/solid";
 
 import { CountBadge } from "../count_badge";
 import { RailUnreadDot } from "../rail_unread_dot";

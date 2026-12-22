@@ -115,7 +115,7 @@ export function AppSwitcher({ apps, current_app_id, title }: AppSwitcherProps) {
             }}
           >
             <div className="px-3 py-2 border-b border-edge-primary">
-              <p className="text-[11px] uppercase tracking-wider text-txt-muted">
+              <p className="text-[12px] font-medium text-txt-muted">
                 {title}
               </p>
             </div>

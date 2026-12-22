@@ -229,7 +229,7 @@ export function SettingsNavGroup({
   return (
     <div className="mb-4 last:mb-0">
       {group.label && (
-        <div className="text-[10px] font-semibold uppercase tracking-wider px-2.5 mb-2 text-txt-muted select-none">
+        <div className="text-[12px] font-semibold px-2.5 mb-2 text-txt-muted select-none">
           {group.label}
         </div>
       )}
@@ -513,7 +513,7 @@ export function SettingsModalShell({
                       {group.label && (
                         <div
                           className={join_classes(
-                            "text-[11px] font-semibold uppercase tracking-wider px-4 py-3 text-txt-muted",
+                            "text-[12px] font-semibold px-4 py-3 text-txt-muted",
                             mobile_group_spacing && idx > 0 && "mt-2",
                           )}
                         >

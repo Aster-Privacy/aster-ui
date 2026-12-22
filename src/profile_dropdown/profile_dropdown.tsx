@@ -27,7 +27,7 @@ import {
   EnvelopeIcon,
   NoSymbolIcon,
   ClipboardDocumentIcon,
-} from "@heroicons/react/24/outline";
+} from "@heroicons/react/24/solid";
 
 import {
   DropdownMenu,

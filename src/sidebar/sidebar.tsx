@@ -24,7 +24,7 @@ import {
   ChevronDownIcon,
   ChevronRightIcon,
   ChevronUpIcon,
-} from "@heroicons/react/24/outline";
+} from "@heroicons/react/16/solid";
 
 function join_classes(...parts: Array<string | false | null | undefined>): string {
   return parts.filter(Boolean).join(" ");
@@ -127,7 +127,7 @@ export function SidebarSectionHeader({
   if (is_collapsed) return null;
   return (
     <div className="mb-1 px-2.5">
-      <span className="text-[10px] font-semibold uppercase tracking-[0.05em] text-txt-muted opacity-70">
+      <span className="text-[12px] font-semibold text-txt-muted opacity-70">
         {label}
       </span>
     </div>
@@ -160,7 +160,7 @@ export function SidebarSectionToggle({
     <ChevronDownIcon className="w-3 h-3" />
   );
   const text = (
-    <span className="text-[10px] font-semibold uppercase tracking-[0.05em]">
+    <span className="text-[12px] font-semibold">
       {label}
     </span>
   );

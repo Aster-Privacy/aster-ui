@@ -20,7 +20,7 @@
 //
 
 import { AnimatePresence, motion } from "framer-motion";
-import { WifiIcon } from "@heroicons/react/24/outline";
+import { WifiIcon } from "@heroicons/react/24/solid";
 
 import { cn } from "../lib/cn";
 

@@ -60,6 +60,7 @@ export interface EncryptionInfoDropdownViewProps {
   sender_description?: ReactNode;
   sender_invalid_short_label?: ReactNode;
   reduce_motion?: boolean;
+  show_cipher?: boolean;
 }
 
 const PANEL_WIDTH = 288;
@@ -73,6 +74,7 @@ export function EncryptionInfoDropdownView({
   on_open_change,
   is_encrypted,
   has_pq_protection,
+  show_cipher = is_encrypted,
   heading,
   description,
   size = 18,
@@ -220,9 +222,11 @@ export function EncryptionInfoDropdownView({
                     <p className="text-[14px] leading-5 font-semibold text-txt-primary">{heading}</p>
                   </div>
                   <p className="ps-6">{description}</p>
-                  <p className="ps-6 text-txt-muted">
-                    AES-256-GCM · {has_pq_protection ? "ML-KEM-768" : "KEM-768"}
-                  </p>
+                  {show_cipher && (
+                    <p className="ps-6 text-txt-muted">
+                      AES-256-GCM · {has_pq_protection ? "ML-KEM-768" : "KEM-768"}
+                    </p>
+                  )}
                   {show_sender && (
                     <div className="pt-3 mt-3 border-t border-[var(--aster-floating-divider)]">
                       <div className="flex items-center gap-2">

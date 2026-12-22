@@ -23,7 +23,7 @@ import * as React from "react";
 import {
   ChevronDoubleLeftIcon,
   ChevronRightIcon,
-} from "@heroicons/react/24/outline";
+} from "@heroicons/react/16/solid";
 
 export interface AppRailItem {
   key: string;

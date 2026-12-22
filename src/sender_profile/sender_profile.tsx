@@ -23,18 +23,18 @@ import type { ProfileAvatarSize } from "../profile_avatar";
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { ShieldCheckIcon } from "@heroicons/react/24/outline";
 import {
-  XMarkIcon,
+  ShieldCheckIcon as ShieldCheckSolid,
   UserPlusIcon,
   UserMinusIcon,
   EnvelopeIcon,
+  DocumentTextIcon,
   NoSymbolIcon,
   Square2StackIcon,
-  CheckIcon,
-  ShieldCheckIcon,
-  DocumentTextIcon,
-} from "@heroicons/react/24/outline";
-import { ShieldCheckIcon as ShieldCheckSolid } from "@heroicons/react/24/solid";
+} from "@heroicons/react/24/solid";
+import { XMarkIcon } from "@heroicons/react/16/solid";
+import { CheckIcon } from "@heroicons/react/20/solid";
 
 import {
   DropdownMenu,
@@ -113,6 +113,7 @@ export interface SenderProfileCardStrings {
 }
 
 export interface SenderProfileCardViewProps extends SenderProfileBaseProps {
+  address_row?: ReactNode;
   is_open: boolean;
   on_open_change: (open: boolean) => void;
   on_trigger_intent?: () => void;
@@ -178,7 +179,8 @@ function CopyEmailRow({
   );
 }
 
-const CARD_AVATAR_CLASS = "ring-1 ring-black/5 dark:ring-white/10 flex-shrink-0";
+const CARD_AVATAR_CLASS =
+  "ring-1 ring-black/5 dark:ring-white/10 flex-shrink-0";
 const INLINE_SPINNER_CLASS =
   "w-3 h-3 border-2 border-blue-500 border-t-transparent rounded-full animate-spin flex-shrink-0";
 
@@ -211,6 +213,7 @@ export function SenderProfileCardView({
   on_toggle_notes,
   is_blocked,
   strings,
+  address_row,
 }: SenderProfileCardViewProps) {
   return (
     <DropdownMenu open={is_open} onOpenChange={on_open_change}>
@@ -251,7 +254,8 @@ export function SenderProfileCardView({
               )}
             </div>
           </div>
-          {!is_aster_user && (
+          {!is_aster_user && address_row !== undefined && address_row}
+          {!is_aster_user && address_row === undefined && (
             <CopyEmailRow
               email={email}
               label={strings.copy_email}
@@ -275,7 +279,9 @@ export function SenderProfileCardView({
               <UserPlusIcon className="w-4 h-4 flex-shrink-0" />
             )}
             <span className="flex-1">
-              {is_contact ? strings.remove_from_contacts : strings.add_to_contacts}
+              {is_contact
+                ? strings.remove_from_contacts
+                : strings.add_to_contacts}
             </span>
             {is_contact_loading && <div className={INLINE_SPINNER_CLASS} />}
           </DropdownMenuItem>
@@ -704,3 +710,4 @@ function ModalActionRow({
     </button>
   );
 }
+

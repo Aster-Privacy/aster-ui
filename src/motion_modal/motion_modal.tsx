@@ -23,7 +23,9 @@
 import * as React from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { XMarkIcon } from "@heroicons/react/24/outline";
+import {
+  XMarkIcon,
+} from "@heroicons/react/20/solid";
 import { useDismissableLayerSurface } from "@radix-ui/react-dismissable-layer";
 
 import { cn } from "../lib/cn";
